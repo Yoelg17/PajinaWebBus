@@ -10,7 +10,7 @@ const empresas = [
     telefono: "999 999 991",
     horario: "Todos los días, 5:00 a. m. a 10:00 p. m.",
     flota: "Bus cama, semi-cama y estándar",
-    rutas: ["Pomabamba ➭ Lima", "Pomabamba ➭ Huaraz"],
+    rutas: ["Pomabamba → Lima", "Pomabamba → Huaraz"],
     servicios: ["WiFi", "Baño", "Asiento cama"]
   },
   {
@@ -24,7 +24,7 @@ const empresas = [
     telefono: "999 999 992",
     horario: "Lunes a sábado, 6:00 a. m. a 9:00 p. m.",
     flota: "Semi-cama y bus cama",
-    rutas: ["Lima ➭ Pomabamba", "Huaraz ➭ Lima"],
+    rutas: ["Lima → Pomabamba", "Huaraz → Lima"],
     servicios: ["Baño", "Semi-cama", "Cena a bordo"]
   },
   {
@@ -38,7 +38,7 @@ const empresas = [
     telefono: "999 999 993",
     horario: "Todos los días, 4:30 a. m. a 8:00 p. m.",
     flota: "Estándar y semi-cama",
-    rutas: ["Pomabamba ➭ Huaraz", "Huaraz ➭ Pomabamba"],
+    rutas: ["Pomabamba → Huaraz", "Huaraz → Pomabamba"],
     servicios: ["Asiento estándar", "Baño", "Varias paradas"]
   }
 ];
@@ -46,7 +46,9 @@ const empresas = [
 function estrellas(n) {
   let html = "";
   for (let i = 1; i <= 5; i++) {
-    html += i <= Math.round(n) ? "★" : "☆";
+    html += i <= Math.round(n)
+      ? '<i class="bi bi-star-fill" aria-hidden="true"></i>'
+      : '<i class="bi bi-star" aria-hidden="true"></i>';
   }
   return html;
 }

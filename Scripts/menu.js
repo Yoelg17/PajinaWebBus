@@ -2,7 +2,7 @@
 
 // Pon tu número con código de país, sin + ni espacios. Ejemplo: "51999999999"
 // Si lo dejas vacío, el botón de WhatsApp no aparece.
-const WHATSAPP = "";
+const WHATSAPP = "51989650182";
 
 (function () {
   const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,7 +51,7 @@ const WHATSAPP = "";
   subir.className = "subir";
   subir.type = "button";
   subir.setAttribute("aria-label", "Volver arriba");
-  subir.textContent = "↑";
+  subir.innerHTML = '<i class="bi bi-chevron-up" aria-hidden="true"></i>';
   document.body.appendChild(subir);
   subir.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: reducir ? "auto" : "smooth" });
@@ -76,7 +76,7 @@ const WHATSAPP = "";
     wa.target = "_blank";
     wa.rel = "noopener";
     wa.setAttribute("aria-label", "Escríbenos por WhatsApp");
-    wa.textContent = "💬";
+    wa.innerHTML = '<i class="bi bi-whatsapp" aria-hidden="true"></i>';
     document.body.appendChild(wa);
   }
 

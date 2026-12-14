@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../style.css">
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <meta name="description" content="Consulta rutas, horarios y precios de Pomabamba Express y compra tu pasaje en línea de forma rápida y segura.">
+    <title>Rutas y horarios | Pomabamba Express</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../imagenes/logosIconos/logo.png">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body class="fondo2">
     <header class="encabezado">
-        <img class="logo" src="../imagenes/logosIconos/logo.png" alt="Logo">
+        <a href="../index.html" aria-label="Pomabamba Express - Inicio"><img class="logo" src="../imagenes/logosIconos/logo.png" alt="Pomabamba Express"></a>
         <nav class="btnEncabezado">
     
             <a href="../index.html" class="btnEn">inicio</a>
@@ -101,9 +106,9 @@
     <div class="footer-content">
         <div class="footer-contactos">
             <h3 class="footers">Contáctanos</h3>
-            <p class="footerp">Dirección: (pon tu dirección real)</p>
-            <p class="footerp">Teléfono: (pon tu número real)</p>
-            <p class="footerp">Correo electrónico: (pon tu correo real)</p>
+            <p class="footerp">Dirección: Terminal terrestre de Pomabamba, Áncash, Perú</p>
+            <p class="footerp">Teléfono: 989 650 182</p>
+            <p class="footerp">Correo electrónico: yoelgiraldo34@gmail.com</p>
         </div>
         <div>
             <h3 class="footers">ayuda</h3>
@@ -209,7 +214,7 @@
                     </div>
 
                     <div class="col-lg-7">
-                        <button type="button" class="btn-volver" id="btnVolver">← Cambiar asientos</button>
+                        <button type="button" class="btn-volver" id="btnVolver"><i class="bi bi-arrow-left" aria-hidden="true"></i> Cambiar asientos</button>
 
                         <h6 class="subtitulo-pago">1. Datos del pasajero</h6>
                         <div class="row g-2 mb-4">
@@ -230,11 +235,11 @@
                                 <span>Plin</span>
                             </button>
                             <button type="button" class="metodo" data-metodo="tarjeta">
-                                <span class="icono-metodo">💳</span>
+                                <span class="icono-metodo"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
                                 <span>Tarjeta</span>
                             </button>
                             <button type="button" class="metodo" data-metodo="agencia">
-                                <span class="icono-metodo">🏢</span>
+                                <span class="icono-metodo"><i class="bi bi-building" aria-hidden="true"></i></span>
                                 <span>En agencia</span>
                             </button>
                         </div>
@@ -244,7 +249,7 @@
                                 <img src="../imagenes/pagos/qr-yape.png" alt="QR de Yape" class="qr-pago" onerror="this.style.display='none'">
                                 <div>
                                     <p>Yapea al número:</p>
-                                    <p class="numero-pago">999 999 999</p>
+                                    <p class="numero-pago">989 650 182</p>
                                     <p class="mb-0">A nombre de <strong>Pomabamba Express</strong>. Luego presiona el botón de pagar.</p>
                                 </div>
                             </div>
@@ -255,7 +260,7 @@
                                 <img src="../imagenes/pagos/qr-plin.png" alt="QR de Plin" class="qr-pago" onerror="this.style.display='none'">
                                 <div>
                                     <p>Plinea al número:</p>
-                                    <p class="numero-pago">999 999 999</p>
+                                    <p class="numero-pago">989 650 182</p>
                                     <p class="mb-0">A nombre de <strong>Pomabamba Express</strong>. Luego presiona el botón de pagar.</p>
                                 </div>
                             </div>
@@ -280,7 +285,7 @@
 
                 <!-- PASO 3: BOLETO -->
                 <div id="pasoExito" class="text-center d-none">
-                    <div class="check-exito">✓</div>
+                    <div class="check-exito"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
                     <h4 class="titulo-exito">¡Compra realizada!</h4>
                     <p>Enviaremos tu boleto a <strong id="exCorreo"></strong></p>
                     <div class="boleto">

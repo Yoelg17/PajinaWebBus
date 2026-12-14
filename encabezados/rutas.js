@@ -54,7 +54,7 @@ function mostrarRutas(filtro) {
         <div class="tarjeta-ruta">
           <img src="${ruta.imagen}" alt="Ruta de ${ruta.origen} a ${ruta.destino}">
           <div class="tarjeta-ruta-info">
-            <h5>${ruta.origen} ➭ ${ruta.destino}</h5>
+            <h5>${ruta.origen} → ${ruta.destino}</h5>
             <p>${ruta.tipo} · ${ruta.duracion}</p>
             <p class="precio-desde">Desde S/ ${ruta.precio.toFixed(2)}</p>
             <button class="btn-ruta" data-id="${i}">Ver horarios</button>
@@ -114,7 +114,7 @@ function claveViaje() {
 function abrirHorarios(ruta) {
   seleccion = { ruta: ruta, hora: null, fecha: null, asientos: [] };
   document.getElementById("avisoHorario").textContent = "";
-  document.getElementById("modalTitulo").textContent = ruta.origen + " ➭ " + ruta.destino;
+  document.getElementById("modalTitulo").textContent = ruta.origen + " → " + ruta.destino;
 
   let chips = "";
   ruta.horarios.forEach(function (h) {
@@ -170,7 +170,7 @@ function abrirPago() {
   inputFecha.min = fechaISO(new Date());
   inputFecha.value = seleccion.fecha;
 
-  document.getElementById("asRuta").textContent = r.origen + " ➭ " + r.destino;
+  document.getElementById("asRuta").textContent = r.origen + " → " + r.destino;
   document.getElementById("asTipo").textContent = r.tipo + " · " + r.duracion;
   document.getElementById("asHora").textContent = seleccion.hora;
   document.getElementById("asPrecio").textContent = dinero(r.precio);
@@ -212,7 +212,7 @@ function dibujarBus() {
       const ocupado = azar() < 0.3 || yaVendidos.includes(n);
       if (c === 2) html += '<span class="pasillo"></span>';
       if (ocupado) {
-        html += `<button type="button" class="asiento ocupado" disabled>✕</button>`;
+        html += `<button type="button" class="asiento ocupado" disabled aria-label="Asiento ocupado"><i class="bi bi-x-lg" aria-hidden="true"></i></button>`;
       } else {
         html += `<button type="button" class="asiento libre" data-n="${n}">${n}</button>`;
       }
@@ -284,7 +284,7 @@ document.getElementById("btnContinuar").addEventListener("click", function () {
 
   const r = seleccion.ruta;
   const total = r.precio * seleccion.asientos.length;
-  document.getElementById("resRuta").textContent = r.origen + " ➭ " + r.destino;
+  document.getElementById("resRuta").textContent = r.origen + " → " + r.destino;
   document.getElementById("resTipo").textContent = r.tipo + " · " + r.duracion;
   document.getElementById("resFecha").textContent = fechaBonita(seleccion.fecha);
   document.getElementById("resHora").textContent = seleccion.hora;
@@ -362,7 +362,7 @@ document.getElementById("btnPagar").addEventListener("click", function () {
 
   document.getElementById("exCodigo").textContent = codigo;
   document.getElementById("exNombre").textContent = nombre;
-  document.getElementById("exRuta").textContent = r.origen + " ➭ " + r.destino;
+  document.getElementById("exRuta").textContent = r.origen + " → " + r.destino;
   document.getElementById("exFecha").textContent = fechaBonita(seleccion.fecha);
   document.getElementById("exHora").textContent = seleccion.hora;
   document.getElementById("exAsientos").textContent = seleccion.asientos.join(", ");

@@ -4,11 +4,11 @@
 const HORARIO = { abre: 5, cierra: 22 };   // 5:00 a. m. a 10:00 p. m., todos los días
 
 const agencias = [
-  { ciudad: "Pomabamba", direccion: "Terminal terrestre de Pomabamba", telefono: "999 999 991",
+  { ciudad: "Pomabamba", direccion: "Terminal terrestre de Pomabamba", telefono: "989 650 182",
     horario: "Todos los días · 5:00 a. m. a 10:00 p. m.", mapa: "Pomabamba, Áncash, Perú" },
-  { ciudad: "Huaraz", direccion: "Av. Principal 123, Huaraz", telefono: "999 999 992",
+  { ciudad: "Huaraz", direccion: "Terminal terrestre de Huaraz", telefono: "989 650 182",
     horario: "Todos los días · 5:00 a. m. a 9:00 p. m.", mapa: "Huaraz, Áncash, Perú" },
-  { ciudad: "Lima", direccion: "Terminal terrestre, Lima", telefono: "999 999 993",
+  { ciudad: "Lima", direccion: "Terminal terrestre, Lima", telefono: "989 650 182",
     horario: "Todos los días · 24 horas", mapa: "Lima, Perú" }
 ];
 
@@ -71,10 +71,10 @@ if (form) {
     const el = $("estadoAtencion");
     if (h >= HORARIO.abre && h < HORARIO.cierra) {
       el.className = "estado-atencion abierto";
-      el.textContent = "● Abierto ahora · cierra a las " + horaTexto(HORARIO.cierra);
+      el.innerHTML = '<i class="bi bi-circle-fill" aria-hidden="true"></i> Abierto ahora · cierra a las ' + horaTexto(HORARIO.cierra);
     } else {
       el.className = "estado-atencion cerrado";
-      el.textContent = "● Cerrado ahora · abre a las " + horaTexto(HORARIO.abre);
+      el.innerHTML = '<i class="bi bi-circle-fill" aria-hidden="true"></i> Cerrado ahora · abre a las ' + horaTexto(HORARIO.abre);
     }
   }
   estadoAtencion();
